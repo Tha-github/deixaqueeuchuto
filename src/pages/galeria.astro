@@ -22,7 +22,7 @@ import imagens from '../data/imagens.json';
         return (
           <button type="button" class:list={{ larga: indice === 0 && largura / altura >= 1.48 }} data-area={area} data-paisagem={largura / altura >= 1.48 ? 'sim' : 'nao'} data-grande={url(larguras[larguras.length - 1])}
             aria-haspopup="dialog" aria-label={'Ampliar foto: ' + legenda}>
-            <span class="quadro">
+            <span class:list={['quadro', { topo: id === 'proerd-palestra' || id === 'psicologia-assistencia-social' }]}>
               <img src={url(larguras[0])} srcset={larguras.map(w => url(w) + ' ' + w + 'w').join(', ')}
                 sizes="auto, (min-width: 64rem) 50vw, 100vw" width={largura} height={altura}
                 alt={alternativas[id]} loading={indice === 0 ? 'eager' : 'lazy'} decoding="async" />
@@ -160,6 +160,7 @@ import imagens from '../data/imagens.json';
   .mosaico button { text-align:left; border-radius:var(--s2); }
   .quadro { display:block; position:relative; overflow:hidden; border-radius:var(--s3); background:var(--claro); }
   .quadro img { width:100%; aspect-ratio:1; object-fit:cover; }
+  .quadro.topo img { object-position:center top; transform-origin:center top; }
   .larga { grid-column:span 2; }
   .larga img { aspect-ratio:1.8; }
   .legenda { display:block; margin-top:var(--s2); font-size:var(--pequeno); line-height:1.4; font-weight:600; }

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+auditoria/
+materiais/
+chat.md
+chat.txt
+src/assets/fotos/
+src/assets/destaques/*
+!src/assets/destaques/qr-pix.png

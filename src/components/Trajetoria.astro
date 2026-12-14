@@ -1,0 +1,35 @@
+---
+interface Props {
+  titulo: string;
+  marcos: readonly { periodo:string; titulo?:string; relato:string }[];
+}
+const { titulo, marcos } = Astro.props;
+---
+<h2>{titulo}</h2>
+<ol>
+  {marcos.map(m => (
+    <li>
+      <span class="titulo">{m.periodo}</span>
+      {m.titulo && <h3>{m.titulo}</h3>}
+      <p>{m.relato}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  ol { list-style:none; padding:0; margin:var(--s6) 0 0; }
+  li { position:relative; padding:0 0 var(--s6) var(--s5); }
+  li:last-child { padding-bottom:0; }
+  li::before, li:not(:last-child)::after { content:''; position:absolute; background:var(--principal); }
+  li::before { width:14px; height:14px; border-radius:50%; left:-7px; top:calc(1.125rem - 7px); }
+  li:not(:last-child)::after { left:-1px; top:1.125rem; width:2px; height:100%; background:var(--escudo); }
+  .titulo { display:block; color:var(--principal); font-size:2rem; line-height:2.25rem; }
+  h3 { font:700 1.1rem/1.3 var(--corpo); text-transform:none; margin-top:var(--s4); }
+  p { margin-top:var(--s2); }
+  @media(min-width:60rem) {
+    h2 { text-align:center; }
+    ol { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:var(--s6); margin-top:4rem; }
+    li { border-top:2px solid var(--escudo); padding:var(--s5) 0 0; }
+    li::before { top:-8px; left:0; }
+    li:not(:last-child)::after { display:none; }
+  }
+</style>

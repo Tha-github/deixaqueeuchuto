@@ -1,0 +1,95 @@
+---
+import { Picture } from 'astro:assets';
+import { exibirFoto } from '../data/album';
+import Trajetoria from '../components/Trajetoria.astro';
+import Base from '../layouts/Base.astro';
+import { relatoEdnei, fonteHistoria, linhaDoTempo } from '../data/historia';
+import { fundadores } from '../data/fundadores';
+import { instituicao } from '../data/instituicao';
+import { alternativas } from '../data/galeria';
+import fotoGrupo from '../assets/destaques/voluntarios-fundadores.jpg';
+import homenagem from '../assets/destaques/lulu-sorriso.jpg';
+---
+<Base titulo="Quem somos">
+  <section class="container abertura">
+    <div>
+      <h1 class="rotulo">Quem somos</h1>
+      <h2>O jogo que deu<br />nome ao time</h2>
+      <p class="autoria">Relato de {fonteHistoria}</p>
+      {relatoEdnei.slice(0, 3).map(texto => <p>{texto}</p>)}
+    </div>
+    <figure>
+      {exibirFoto('voluntarios-fundadores') && <Picture src={fotoGrupo} alt={alternativas['voluntarios-fundadores']} widths={[480, 800, 1280]} sizes="(min-width: 60rem) 44vw, 100vw" formats={['avif','webp']} loading="eager" fetchpriority="high" />}
+      <figcaption>
+        <h3>Voluntários fundadores</h3>
+        {new Intl.ListFormat('pt-BR').format(fundadores)}
+      </figcaption>
+    </figure>
+    <div class="continuacao">
+      <h3>Da cadeira de rodas às reformas solidárias</h3>
+      {relatoEdnei.slice(3).map(texto => <p>{texto}</p>)}
+    </div>
+  </section>
+  <section class="tempo">
+    <div class="container">
+      <Trajetoria titulo="Nossa trajetória" marcos={linhaDoTempo} />
+    </div>
+  </section>
+  <div class="container">
+    <section class="finalidade">
+      <h2>Nossa finalidade</h2>
+      <div>
+        <p class="abertura-texto">{instituicao.origem}</p>
+        <p>Nossa finalidade é {instituicao.finalidade.charAt(0).toLowerCase() + instituicao.finalidade.slice(1)}</p>
+      </div>
+    </section>
+    <section class="centro">
+      {exibirFoto('lulu-sorriso') && <Picture src={homenagem} alt={alternativas['lulu-sorriso']} widths={[320,451]} sizes="(min-width: 48rem) 360px, 88vw" formats={['avif','webp']} />}
+      <div>
+        <p class="rotulo">Projeto Mudando Vidas</p>
+        <h2>Centro Lulu Sorriso</h2>
+        <p class="abertura-texto">{instituicao.centro}</p>
+        <p>Em José Henriques, o Centro reúne a comunidade para atividades gratuitas. O espaço conta com um quintal e uma horta agroecológica.</p>
+        <a href="/#projetos">Conheça as atividades →</a>
+      </div>
+    </section>
+  </div>
+  <figure class="fecho">
+    <div class="container citacao">
+      <blockquote>{instituicao.citacao.texto}</blockquote>
+      <p>Frase atribuída a {instituicao.citacao.atribuidaA}</p>
+    </div>
+  </figure>
+</Base>
+<style>
+  .centro:not(:has(img)) { grid-template-columns:1fr; }
+  .abertura, .tempo, .finalidade, .centro, .fecho { padding-block:clamp(3rem,6vw,6rem); }
+  .abertura, .finalidade, .centro { display:grid; gap:var(--s6); }
+  .rotulo { display:flex; align-items:center; gap:var(--s3); margin-bottom:var(--s4); }
+  .rotulo::before { content:''; width:2rem; height:2px; background:currentColor; }
+  .abertura h2 { font-size:clamp(2.75rem,5.2vw,5.25rem); line-height:1.06; }
+  .autoria { color:var(--principal); font-weight:650; margin:var(--s5) 0; }
+  p + p, h3 + p, h2 + p { margin-top:var(--s4); }
+  img { width:100%; border-radius:var(--s3); }
+  figcaption { margin-top:var(--s4); }
+  figcaption h3 { font-size:1.4rem; margin-bottom:var(--s2); }
+  .continuacao { border-top:1px solid #3e746c55; padding-top:var(--s6); }
+  .tempo { background:var(--claro); }
+  .finalidade { text-align:center; max-width:70ch; margin:auto; }
+  .abertura-texto { font-size:var(--abertura); font-weight:550; line-height:1.45; }
+  .centro { align-items:center; border-top:1px solid #3e746c55; }
+  .centro img { max-width:360px; margin:auto; }
+  .centro a { display:inline-block; margin-top:var(--s5); }
+  .fecho { background:var(--profundo); }
+  .citacao { max-width:52rem; padding:0; text-align:center; }
+  .citacao p { font:500 1rem/1.5 var(--corpo); margin-top:var(--s5); }
+  @media (min-width:48rem) {
+    .centro { grid-template-columns:2fr 3fr; gap:6vw; }
+  }
+  @media (min-width:60rem) {
+    .abertura { grid-template-columns:1fr 1fr; gap:var(--s7) 5vw; align-items:center; }
+    .continuacao { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:var(--s5) 5vw; }
+    .continuacao h3 { grid-column:1/-1; }
+    .continuacao p { margin:0; }
+  }
+</style>

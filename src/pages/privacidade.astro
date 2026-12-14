@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { contatos } from '../data/contatos';
+import { instituicao } from '../data/instituicao';
+---
+<Base titulo="Política de Privacidade">
+  <article class="container">
+    <h1>Política de Privacidade</h1>
+    <p>A {instituicao.nome}, CNPJ {instituicao.cnpj}, é responsável pelo conteúdo deste site. Esta política explica o uso de dados pessoais e como exercer seus direitos previstos na Lei Geral de Proteção de Dados Pessoais (LGPD).</p>
+    <h2>Contato e mensagens</h2>
+    <p>O formulário usa nome, telefone, assunto e mensagem para preparar uma conversa. O site não grava esses campos em um banco de dados. Quando a opção está disponível e você abre o WhatsApp, os dados são enviados ao serviço no endereço do link. Você revisa a mensagem antes de enviá-la à associação.</p>
+    <p>Se você nos escrever por e-mail ou WhatsApp, a associação recebe os dados que você enviar para responder à solicitação. Evite incluir documentos, informações de saúde ou dados de crianças. As mensagens podem permanecer nos serviços usados para a conversa.</p>
+    <h2>Navegação e serviços externos</h2>
+    <p>O site não instala cookies de publicidade ou de análise. A hospedagem pode registrar dados técnicos, como endereço IP, data e página acessada, para operação e segurança.</p>
+    <p>O mapa do Google só é carregado quando você pede. Ao carregar o mapa ou acessar Google Maps, Instagram ou WhatsApp, esses serviços podem receber seu endereço IP e informações do navegador. Cada serviço tem sua própria política de privacidade.</p>
+    <h2>Fotos e proteção de crianças</h2>
+    <p>As fotos mostram atividades da associação. Para pedir a retirada de uma imagem sua ou de uma criança ou adolescente sob sua responsabilidade, informe o endereço da página e descreva a foto. Não é preciso enviar a imagem novamente.</p>
+    <h2>Seus direitos</h2>
+    <p>Você pode solicitar confirmação do tratamento, acesso, correção e informações sobre o compartilhamento dos seus dados. Também pode revogar o consentimento e pedir a exclusão de dados nas hipóteses previstas em lei.</p>
+    <p>Envie seu pedido para <a href={'mailto:' + contatos.emails[0]}>{contatos.emails[0]}</a> ou consulte os demais <a href="/contato/">canais de contato</a>.</p>
+  </article>
+</Base>
+<style>
+  article { max-width:46rem; padding-block:var(--s8); line-height:1.75; overflow-wrap:anywhere; }
+  h1 { font-size:clamp(2.6rem,6vw,4.6rem); }
+  h2 { font-size:var(--subtitulo); margin-top:var(--s7); }
+  p { margin-top:var(--s4); }
+</style>

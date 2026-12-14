@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import { album, filtros } from '../data/album';
+import { alternativas } from '../data/galeria';
+import imagens from '../data/imagens.json';
+---
+<Base titulo="Galeria">
+  <div class="container galeria">
+    <p class="rotulo">Família Voluntária</p>
+    <h1>Galeria</h1>
+    {album.length === 0 ? <p>Não há fotos disponíveis no momento.</p> : <>
+    <div class="filtros" role="group" aria-label="Filtrar fotos por área">
+      <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+      {filtros.map((nome, indice) => album.some(([, area]) => area === indice) &&
+        <button type="button" data-filtro={indice} aria-pressed="false">{nome}</button>)}
+    </div>
+    <p class="total" role="status">{album.length} fotos</p>
+    <div class="mosaico">
+      {album.map(([id, area, legenda], indice) => {
+        const {larguras, largura, altura} = imagens[id];
+        const url = (w: number) => '/fotos/' + id + '-' + w + '.webp';
+        return (
+          <button type="button" class:list={{ larga: indice === 0 && largura / altura >= 1.48 }} data-area={area} data-paisagem={largura / altura >= 1.48 ? 'sim' : 'nao'} data-grande={url(larguras[larguras.length - 1])}
+            aria-haspopup="dialog" aria-label={'Ampliar foto: ' + legenda}>
+            <span class="quadro">
+              <img src={url(larguras[0])} srcset={larguras.map(w => url(w) + ' ' + w + 'w').join(', ')}
+                sizes="auto, (min-width: 64rem) 50vw, 100vw" width={largura} height={altura}
+                alt={alternativas[id]} loading={indice === 0 ? 'eager' : 'lazy'} decoding="async" />
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/>
+              </svg>
+            </span>
+            <span class="legenda">{legenda}</span>
+          </button>
+        );
+      })}
+    </div>
+    </>}
+  </div>
+  <dialog aria-label="Foto ampliada" aria-describedby="instrucoes">
+    <div class="visor">
+      <div class="barra">
+        <span id="instrucoes">Use as setas ou deslize para mudar de foto.</span>
+        <button type="button" aria-label="Fechar foto" id="fechar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+      </div>
+      <div class="palco"></div>
+      <div class="barra">
+        <button type="button" aria-label="Foto anterior" id="anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4L11 5M4 12L11 19"/></svg></button>
+        <div aria-live="polite" aria-atomic="true"><small></small><p></p></div>
+        <button type="button" aria-label="Próxima foto" id="proxima"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20L13 5M20 12L13 19"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</Base>
+<script>
+  const filtros = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const fotos = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-area]'));
+  const total = document.querySelector('.total')!;
+  const modal = document.querySelector('dialog')!;
+  const palco = modal.querySelector<HTMLElement>('.palco')!;
+  const fechar = modal.querySelector<HTMLButtonElement>('#fechar')!;
+  const anterior = modal.querySelector<HTMLButtonElement>('#anterior')!;
+  const proxima = modal.querySelector<HTMLButtonElement>('#proxima')!;
+  let visiveis = fotos;
+  let origem: HTMLButtonElement;
+  let atual = 0;
+
+  function filtrar(area: string) {
+    filtros.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filtro === area)));
+    visiveis = fotos.filter(btn => {
+      btn.hidden = area !== 'todas' && btn.dataset.area !== area;
+      return !btn.hidden;
+    });
+    const colunas = mobile.matches ? 2 : 3;
+    let posicao = 0;
+    visiveis.forEach((btn, i) => {
+      const coluna = posicao % colunas;
+      const largo = btn.dataset.paisagem === 'sim' && coluna < colunas - 1 &&
+        (i === 0 || Math.floor(posicao / colunas) % 2 === 0);
+      btn.classList.toggle('larga', largo);
+      posicao += largo ? 2 : 1;
+    });
+    total.textContent = visiveis.length + (visiveis.length === 1 ? ' foto' : ' fotos');
+  }
+  const mobile = matchMedia('(max-width: 47.99rem)');
+  mobile.addEventListener('change', () => filtros.length && filtrar(document.querySelector<HTMLButtonElement>('[data-filtro][aria-pressed=true]')!.dataset.filtro!));
+  filtros.forEach(btn => btn.addEventListener('click', () => {
+    filtrar(btn.dataset.filtro!);
+    if (mobile.matches) btn.scrollIntoView({ inline:'center', block:'nearest' });
+  }));
+  if (filtros.length) filtrar('todas');
+
+  function mostrar(indice: number) {
+    atual = (indice + visiveis.length) % visiveis.length;
+    const btn = visiveis[atual];
+    const imagem = new Image();
+    imagem.alt = btn.querySelector('img')!.alt;
+    imagem.src = btn.dataset.grande!;
+    palco.replaceChildren(imagem);
+    modal.querySelector('small')!.textContent = (atual + 1) + ' de ' + visiveis.length;
+    modal.querySelector('p')!.textContent = btn.querySelector('.legenda')!.textContent;
+    anterior.hidden = proxima.hidden = visiveis.length === 1;
+  }
+  fotos.forEach(btn => btn.addEventListener('click', () => {
+    origem = btn;
+    mostrar(visiveis.indexOf(btn));
+    modal.showModal();
+    fechar.focus();
+  }));
+  fechar.onclick = () => modal.close();
+  anterior.onclick = () => mostrar(atual - 1);
+  proxima.onclick = () => mostrar(atual + 1);
+  modal.addEventListener('close', () => {
+    palco.replaceChildren();
+    origem.focus({ preventScroll: true });
+  });
+  modal.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') mostrar(atual - 1);
+    if (event.key === 'ArrowRight') mostrar(atual + 1);
+    if (event.key !== 'Tab') return;
+    const ultimo = proxima.hidden ? fechar : proxima;
+    if (event.shiftKey && document.activeElement === fechar) {
+      event.preventDefault();
+      ultimo.focus();
+    } else if (!event.shiftKey && document.activeElement === ultimo) {
+      event.preventDefault();
+      fechar.focus();
+    }
+  });
+
+  let inicio: Touch | undefined;
+  palco.addEventListener('touchstart', e => {
+    inicio = e.touches.length === 1 ? e.touches[0] : undefined;
+  }, { passive: true });
+  palco.addEventListener('touchcancel', () => { inicio = undefined; });
+  palco.addEventListener('touchend', e => {
+    if (!inicio) return;
+    const dx = e.changedTouches[0].clientX - inicio.clientX;
+    const dy = e.changedTouches[0].clientY - inicio.clientY;
+    inicio = undefined;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) mostrar(atual + (dx < 0 ? 1 : -1));
+  });
+</script>
+<style>
+  .galeria { padding-block:clamp(2.5rem,5vw,5rem); }
+  .rotulo { display:flex; align-items:center; gap:var(--s3); }
+  .rotulo::before { content:''; width:2rem; height:2px; background:currentColor; }
+  h1 { margin:var(--s3) 0 var(--s6); font-size:clamp(3.5rem,7vw,6rem); }
+  button { padding:0; border:none; background:none; color:inherit; cursor:pointer; font:inherit; }
+  .filtros { display:flex; gap:var(--s2); flex-wrap:wrap; }
+  .filtros button { min-height:44px; font-size:var(--pequeno); font-weight:600; padding:var(--s2) var(--s3); border:1px solid var(--escudo); border-radius:2rem; color:var(--profundo); }
+  .filtros button:hover { background:var(--claro); }
+  @media(max-width:47.99rem) {
+    .filtros { flex-wrap:nowrap; overflow-x:auto; padding:5px; margin-inline:-5px; scrollbar-width:thin; }
+    .filtros button { flex:none; font-size:.8125rem; padding:6px 11px; min-height:38px; }
+  }
+  .filtros [aria-pressed=true], .filtros [aria-pressed=true]:hover { background:var(--principal); color:white; border-color:var(--principal); }
+  .total { margin:var(--s5) 0 var(--s3); color:var(--escudo); font-weight:650; }
+  .mosaico { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s5) var(--s3); align-items:start; }
+  .mosaico button { text-align:left; border-radius:var(--s2); }
+  .quadro { display:block; position:relative; overflow:hidden; border-radius:var(--s3); background:var(--claro); }
+  .quadro img { width:100%; aspect-ratio:1; object-fit:cover; }
+  .larga { grid-column:span 2; }
+  .larga img { aspect-ratio:1.8; }
+  .legenda { display:block; margin-top:var(--s2); font-size:var(--pequeno); line-height:1.4; font-weight:600; }
+  .quadro svg { position:absolute; bottom:10px; right:10px; width:32px; background:var(--profundo); color:white; border-radius:50%; padding:7px; }
+  @media(min-width:48rem) {
+    .mosaico { grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s6) var(--s5); }
+    .quadro img { height:clamp(14rem,28vw,24rem); }
+    .legenda { font-size:var(--normal); }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .quadro img { transition:transform .25s; }
+    button:is(:hover,:focus-visible) img { transform:scale(1.035); }
+  }
+  :global(html:has(dialog[open])) { overflow:hidden; }
+  dialog { width:100%; max-width:none; height:100dvh; max-height:none; margin:0; border:none; padding:0; color:white; background:#081f17; }
+  .visor { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:var(--s4); max-width:90rem; margin:auto; gap:var(--s4); }
+  .palco { touch-action:pan-y pinch-zoom; }
+  .palco :global(img) { width:100%; height:100%; object-fit:contain; }
+  .barra { display:flex; align-items:center; justify-content:space-between; gap:var(--s3); font-size:var(--pequeno); }
+  .barra div { text-align:center; line-height:1.4; }
+  .barra small { font-size:var(--pequeno); color:var(--claro); }
+  .barra p { font-size:clamp(.95rem,1.5vw,1.25rem); font-weight:600; }
+  .barra button { flex:none; width:46px; height:46px; border-radius:50%; border:1px solid white; font-size:1.75rem; line-height:1; }
+  .barra button:hover { background:white; color:var(--profundo); }
+  .barra button:not([hidden]) { display:grid; place-items:center; }
+  .barra:last-child { justify-content:center; }
+  #anterior, #proxima { position:fixed; top:50%; transform:translateY(-50%); background:#081f17da; }
+  #anterior { left:2vw; }
+  #proxima { right:2vw; }
+  .barra button:is(#anterior,#proxima):hover { background:white; }
+</style>

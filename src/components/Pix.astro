@@ -1,0 +1,32 @@
+---
+import { contatos } from '../data/contatos';
+import qr from '../assets/destaques/qr-pix.png';
+import { qrPix } from '../data/galeria';
+---
+  <div class="pix">
+    <img src={qr.src} width={qr.width} height={qr.height} loading={Astro.url.pathname.startsWith('/apoie') ? 'eager' : 'lazy'} alt={qrPix.alt} />
+    <div>
+      <p class="rotulo">Chave Pix · CNPJ</p>
+      <strong id="chave">{contatos.pix.chave}</strong>
+      <button class="botao" type="button">Copiar</button>
+      <p role="status"></p>
+    </div>
+  </div>
+<script>
+  const copiar = document.querySelector<HTMLButtonElement>('.pix button')!;
+  copiar.addEventListener('click', async () => {
+    const status = document.querySelector('.pix [role=status]')!;
+    try {
+      await navigator.clipboard.writeText(document.getElementById('chave')!.innerText.replace(/\D/g, ""));
+      status.textContent = 'Chave copiada.';
+    } catch {
+      status.textContent = 'ⓘ Selecione e copie o CNPJ acima.';
+    }
+  });
+</script>
+<style>
+  .pix { background:var(--claro); padding:var(--s5); display:flex; align-items:center; justify-content:center; gap:var(--s5); flex-wrap:wrap; border-radius:var(--s3); }
+  img { width:clamp(10rem, 16vw, 14rem); }
+  strong { display:block; margin:var(--s2) 0 var(--s4); font-size:1.25rem; user-select:all; }
+  @media(max-width:32rem) { .pix { text-align:center; } img { width:13rem; } }
+</style>

@@ -1,0 +1,77 @@
+---
+import { nome } from '../data/site';
+import { descricoes } from '../data/seo';
+import { contatos } from '../data/contatos';
+import { instituicao } from '../data/instituicao';
+import escudo from '../assets/logos/escudo.png';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import '../styles/base.css';
+
+interface Props {
+  titulo: keyof typeof descricoes;
+  noindex?: boolean;
+}
+
+const { titulo } = Astro.props;
+const descricao = descricoes[titulo];
+const tituloCompleto = titulo + ' | ' + nome;
+const site = Astro.site;
+const canonica = site && !Astro.props.noindex ? new URL(Astro.url.pathname, site).href : undefined;
+const logo = site && new URL(escudo.src, site).href;
+const ong = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: nome, legalName: nome, taxID: instituicao.cnpj,
+  description: instituicao.finalidade,
+  url: site?.href, logo, sameAs: [contatos.instagram],
+  email: contatos.emails, address: contatos.enderecos.sedeAdministrativa,
+  location: { '@type': 'Place', name: instituicao.centro, address: contatos.enderecos.centroSocialEsportivo },
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    {canonica && <link rel="canonical" href={canonica} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    {canonica && <meta property="og:url" content={canonica} />}
+    {logo && <meta property="og:image" content={logo} />}
+    {logo && <meta property="og:image:alt" content={'Escudo da ' + nome} />}
+    {!Astro.props.noindex && <script type="application/ld+json" set:html={JSON.stringify(ong)} />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    {Astro.props.noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body id="topo">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo" tabindex="-1">
+      <slot>
+        <div class="container capa"><h1>{titulo}</h1></div>
+      </slot>
+    </main>
+    <Rodape />
+  </body>
+</html>
+<style>
+  html { --altura-menu: 4.5rem; scroll-padding-top: calc(var(--altura-menu) + 12px); }
+  @media (min-width: 48rem) { html { --altura-menu: 5.75rem; } }
+  body { padding-top: var(--altura-menu); min-height: 100svh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  main:focus { outline: none; box-shadow: none; }
+  .pular {
+    position: fixed; top: 12px; left: 12px; z-index: 11; padding: var(--s3);
+    background: white; transform: translateY(-160%);
+  }
+  .pular:focus { transform: none; }
+  .capa { padding-block: clamp(3rem, 8vw, 8rem); overflow-wrap: anywhere; }
+</style>

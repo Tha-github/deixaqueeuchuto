@@ -1,0 +1,7 @@
+---
+interface Props { numero?: string; }
+---
+<h2 class="titulo-secao">
+  {Astro.props.numero && <span class="rotulo" aria-hidden="true">{Astro.props.numero}</span>}
+  <slot />
+</h2>

@@ -1,0 +1,27 @@
+---
+import { emBreve } from '../data/em-breve';
+import Icone from './Icone.astro';
+---
+<section id="em-breve" tabindex="-1">
+  <div class="container">
+    <h2>{emBreve.situacao}</h2>
+    <ul>{emBreve.atividades.map(nome => <li><Icone nome={nome} />{nome}</li>)}</ul>
+  </div>
+</section>
+<style>
+  section { background:var(--claro); padding-block:clamp(3rem,6vw,6rem); }
+  .container { display:grid; gap:var(--s6); align-items:center; text-align:center; }
+  ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,1fr); row-gap:2rem; }
+  li { grid-column:span 2; display:flex; align-items:center; flex-direction:column; gap:1rem; color:var(--profundo); font-weight:650; font-size:clamp(.8125rem,1.45vw,1.125rem); line-height:1.35; }
+  li:first-child { grid-column:2/span 2; }
+  li:nth-child(3) { grid-column:1/span 2; }
+  li :global(svg) { width:3rem; height:3rem; color:var(--principal); }
+  @media(min-width:48rem) {
+    ul { display:flex; }
+    li { flex:1; }
+  }
+  @media(min-width:60rem) {
+    .container { grid-template-columns:1fr 4fr; text-align:left; }
+    li { text-align:center; }
+  }
+</style>

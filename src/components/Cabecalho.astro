@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import escudo from '../assets/logos/escudo.png';
+import { navegacao, apoio } from '../data/navegacao';
+
+const atual = (href: string) => Astro.url.pathname.replace(/\/?$/, '/') === href ? 'page' : undefined;
+---
+<header>
+  <div class="container barra">
+    <a class="marca" href="/">
+      <Image src={escudo} width={192} alt="" loading="eager" />
+      <span><small>Família Voluntária</small> Deixa Que Eu Chuto</span>
+    </a>
+    <nav aria-label="Principal">
+      <button type="button" aria-expanded="false" aria-controls="links" aria-label="Menu principal">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5h18M3 12h18M3 19h18"/>
+          <path d="M5 5l14 14M5 19L19 5"/>
+        </svg>
+      </button>
+      <div id="links">
+        {navegacao.map(([href, texto]) => <a href={href} aria-current={atual(href)}>{texto}</a>)}
+      </div>
+      <a class="botao" href={apoio.href} aria-current={atual(apoio.href)}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 21 3.7 12.7C-2 6.7 6 0 12 6c6-6 14 0.7 8.3 6.7Z"/>
+        </svg>
+        {apoio.texto}
+      </a>
+    </nav>
+  </div>
+</header>
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[aria-controls="links"]')!;
+  const cabecalho = botao.closest('header')!;
+  const aberto = () => botao.getAttribute('aria-expanded') === 'true';
+  const fechar = () => botao.setAttribute('aria-expanded', 'false');
+
+  botao.addEventListener('click', () => botao.setAttribute('aria-expanded', String(!aberto())));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && aberto()) {
+      fechar();
+      botao.focus();
+    }
+  });
+  for (const evento of ['click', 'focusin']) {
+    document.addEventListener(evento, event => {
+      if (!cabecalho.contains(event.target as Node) || (evento === 'click' && (event.target as Element).closest('a'))) fechar();
+    });
+  }
+  matchMedia('(min-width: 72rem)').addEventListener('change', evento => {
+    if (!evento.matches && document.querySelector('#links')?.contains(document.activeElement)) botao.focus();
+    fechar();
+  });
+  window.addEventListener('pageshow', fechar);
+</script>
+<style>
+  :global(html:has(header button[aria-expanded=true])) { overflow:hidden; }
+  :global(body:has(header button[aria-expanded=true]) :is(main,footer)) { visibility:hidden; }
+  header {
+    position: fixed; inset: 0 0 auto; z-index: 10;
+    background: var(--branco); border-bottom: 1px solid var(--claro);
+  }
+  .barra, .marca, nav, button { display: flex; align-items: center; }
+  .barra { height: var(--altura-menu); justify-content: space-between; }
+  .marca {
+    font: 400 clamp(.92rem, 4.2vw, 1.35rem)/1.15 var(--titulo);
+    color: var(--profundo); text-decoration: none; text-transform: uppercase;
+  }
+  .marca img { width: 3.6rem; margin-inline: -.65rem -.2rem; }
+  small { display: block; font: 750 .56em/1.6 var(--corpo); letter-spacing: .13em; }
+  nav { gap: var(--s2); }
+  button {
+    order: 1; justify-content: center; background: transparent; color: var(--profundo);
+    border: none; width: 44px; height: 44px; cursor: pointer; border-radius: 50%;
+  }
+  button:hover, button[aria-expanded=true] { background: var(--claro); }
+  button[aria-expanded=false] path:last-child, button[aria-expanded=true] path:first-child { display: none; }
+  .botao { min-height: 44px; font-size: var(--pequeno); padding: var(--s2) var(--s3); gap: var(--s2); }
+  .botao[aria-current] { background: var(--profundo); border-color: var(--profundo); }
+  #links {
+    display: none; position: absolute; inset: var(--altura-menu) 0 auto; padding: var(--s4) var(--margem);
+    height: calc(100dvh - var(--altura-menu)); align-content:start; overscroll-behavior:contain; overflow: auto;
+    background: white; box-shadow: 0 14px 20px #0f3d2e14;
+  }
+  button[aria-expanded=true] + #links { display: grid; }
+  #links a {
+    display: block; padding-block: var(--s3); color: var(--texto); text-decoration: none;
+    font-weight: 600; border-bottom: 2px solid var(--claro);
+  }
+  #links a:is(:hover, [aria-current]) { color: var(--principal); border-color: currentColor; }
+  @media (max-width: 23rem) { .botao svg { display: none; } }
+  @media (min-width: 48rem) { .marca img { width: 5rem; margin-left: -.9rem; } }
+  @media (min-width: 72rem) {
+    button { display: none; }
+    nav { gap: var(--s6); }
+    #links {
+      position: static; display: flex; gap: var(--s5); overflow: visible;
+      padding: 0; box-shadow: none; height:auto;
+    }
+    #links a { border-color: transparent; }
+    .botao { padding-inline: var(--s5); min-height: 48px; font-size: var(--normal); }
+  }
+</style>

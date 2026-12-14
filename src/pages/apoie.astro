@@ -1,0 +1,42 @@
+---
+import { chamada, convite } from '../data/doacao';
+import Base from '../layouts/Base.astro';
+import Pix from '../components/Pix.astro';
+import { instituicao } from '../data/instituicao';
+import { assuntos } from '../data/contatos';
+---
+<Base titulo="Apoie">
+  <div class="container doacao">
+    <div>
+      <p class="rotulo">Doação via Pix</p>
+      <h1>Apoie</h1>
+      <p class="abertura">Ajude a manter as atividades gratuitas e as ações de apoio às famílias de Brumadinho.</p><p class="convite"><strong>{chamada}</strong><br />{convite}</p>
+      <p>Leia o QR Code no aplicativo do seu banco ou copie a chave Pix. Antes de confirmar, confira os dados da associação.</p>
+      <p><strong>{instituicao.nome}</strong><br />CNPJ {instituicao.cnpj}</p>
+    </div>
+    <Pix />
+  </div>
+  <section class="container">
+    <h2>Outras formas de participar</h2>
+    <div>
+      <a class="botao" href="/contato/?assunto=voluntariado#formulario">{assuntos.voluntariado}</a>
+      <a class="botao secundario" href="/contato/?assunto=parceria#formulario">{assuntos.parceria}</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .doacao, section { padding-block:clamp(2.5rem,6vw,6rem); }
+  .doacao { display:grid; gap:var(--s6); align-items:center; }
+  h1 { margin:var(--s3) 0 var(--s5); }
+  p + p { margin-top:var(--s4); }
+  section { border-top:1px solid var(--escudo); }
+  section div { display:flex; flex-wrap:wrap; gap:var(--s4); margin-top:var(--s5); }
+  @media(min-width:60rem) { .doacao { grid-template-columns:1fr 1fr; gap:5vw; } }
+  .convite { font-size:1.125rem; }
+  @media(max-width:59.99rem) {
+    .doacao, section { text-align:center; }
+    section div { justify-content:center; }
+    .abertura { display:none; }
+  }
+  @media(min-width:60rem) { .convite { display:none; } }
+</style>

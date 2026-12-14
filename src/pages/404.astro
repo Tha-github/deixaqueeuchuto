@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Página não encontrada" noindex>
+  <div class="container">
+    <p class="rotulo">Erro 404</p>
+    <h1>Página não encontrada</h1>
+    <p>Confira o endereço ou escolha uma das opções abaixo.</p>
+    <div class="acoes">
+      <a class="botao" href="/">Voltar ao início</a>
+      <a href="/projetos-e-atividades/">Projetos e atividades</a>
+    </div>
+  </div>
+</Base>
+<style>
+  .container { padding-block:var(--s8); }
+  h1 { font-size:clamp(2.6rem,7vw,6rem); margin-block:var(--s5); }
+  .acoes { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s5); margin-top:var(--s5); }
+</style>

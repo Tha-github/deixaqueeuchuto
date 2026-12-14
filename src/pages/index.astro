@@ -1,0 +1,139 @@
+---
+import { Picture } from 'astro:assets';
+import { exibirFoto } from '../data/album';
+import Base from '../layouts/Base.astro';
+import Doacao from '../components/Doacao.astro';
+import { apresentacao, marcos, projetos } from '../data/inicio';
+import { contatos } from '../data/contatos';
+import { alternativas } from '../data/galeria';
+import Trajetoria from '../components/Trajetoria.astro';
+import EmBreve from '../components/EmBreve.astro';
+import equipe from '../assets/fotos/futebol-equipe.jpg';
+import centro from '../assets/fotos/centro-social-vista-aerea.jpg';
+import fundadores from '../assets/destaques/voluntarios-fundadores.jpg';
+
+const formatos = ['avif', 'webp'] as const;
+---
+<Base titulo="Início">
+  <section class="hero">
+    <div class="container">
+      <div class="intro">
+        <h1><span class="rotulo">Associação Família Voluntária</span>Deixa Que<br /> Eu Chuto</h1>
+        <p class="abertura">{apresentacao.resumo}</p>
+        <div class="acoes">
+          <a class="botao" href="#projetos">Conheça os projetos <span aria-hidden="true">↓</span></a>
+          <a class="botao" href="#apoie">Apoie</a>
+        </div>
+      </div>
+    </div>
+    <div class="time">
+      {exibirFoto('futebol-equipe') && <Picture src={equipe} alt={alternativas['futebol-equipe']} formats={[...formatos]} widths={[480,800,1200,1600]} sizes="(min-width: 60rem) 57vw, 100vw" loading="eager" fetchpriority="high" />}
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="finalidade bloco">
+      <h2 class="rotulo">Nossa finalidade</h2>
+      {apresentacao.finalidade.map(texto => <p>{texto}</p>)}
+    </section>
+    <section id="projetos" class="bloco">
+      <p class="rotulo">Projetos e atividades</p>
+      <h2>Áreas de atuação</h2>
+      <div class="editorial">
+        {projetos.map(({ area, foto, id, texto }) => (
+          <article>
+            {exibirFoto(id) && <Picture src={foto} alt={alternativas[id]} formats={[...formatos]} widths={[320,640,960]} sizes={'(min-width: 52rem) 16vw, 40vw'} />}
+            <div><h3>{area.nome}</h3><p>{texto}</p></div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section class="historia">
+    <div class="container par bloco">
+      <div>
+        <p class="rotulo">Nossa história</p>
+        <h2>Tudo começou com <span>um jogo</span></h2>
+        <p>{apresentacao.jogo}</p><p>{apresentacao.reformas}</p>
+      </div>
+      {exibirFoto('voluntarios-fundadores') && <Picture src={fundadores} alt={alternativas['voluntarios-fundadores']} formats={[...formatos]} widths={[480,800,1280]} sizes="(min-width: 52rem) 45vw, 100vw" />}
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="par bloco centro">
+      {exibirFoto('centro-social-vista-aerea') && <Picture src={centro} alt={alternativas['centro-social-vista-aerea']} formats={[...formatos]} widths={[480,800,1037]} sizes="(min-width: 52rem) 45vw, 100vw" />}
+      <div>
+        <p class="rotulo">Projeto Mudando Vidas</p>
+        <h2>Centro Lulu Sorriso</h2>
+        <p>{apresentacao.centro}</p>
+        <address>{contatos.enderecos.centroSocialEsportivo}</address>
+      </div>
+    </section>
+    <section class="marcos bloco">
+      <Trajetoria titulo="Marcos da nossa trajetória" marcos={marcos.map(([periodo, relato]) => ({periodo, relato}))} />
+    </section>
+  </div>
+  <EmBreve />
+  <Doacao />
+</Base>
+<style>
+  .time:empty { display:none; }
+  .hero:not(:has(img)) .intro { width:100%; }
+  article:not(:has(img)), .par:not(:has(img)) { grid-template-columns:1fr; }
+  .hero, .historia { background:var(--profundo); color:white; }
+  .hero { position:relative; overflow:hidden; }
+  .intro { padding-block:var(--s7); }
+  h1, .historia h2 { color:white; }
+  h1 { font-size:clamp(4rem,19vw,6rem); line-height:1.04; }
+  .rotulo { display:flex; align-items:center; gap:var(--s3); margin-bottom:var(--s4); }
+  .rotulo::before { content:''; background:currentColor; width:2rem; height:2px; }
+  .hero .rotulo, .historia .rotulo { color:var(--claro); }
+  .abertura { max-width:42ch; margin-block:var(--s5) var(--s6); }
+  .acoes { display:flex; gap:var(--s3); flex-wrap:wrap; }
+  .acoes .botao { background:white; border-color:white; color:var(--profundo); padding-inline:var(--s4); }
+  .acoes .botao:last-child { background:transparent; color:white; }
+  .acoes .botao:hover { background:var(--claro); color:var(--profundo); }
+  .acoes span { font-size:1.3rem; }
+  .time { position:relative; }
+  .time img { width:100%; aspect-ratio:1.8; object-fit:cover; }
+  .bloco { padding-block:clamp(3rem,6vw,6rem); }
+  .finalidade, .par { display:grid; gap:var(--s5); }
+  .finalidade, .centro { border-bottom:1px solid #3e746c55; }
+  .finalidade p { font-size:clamp(1.125rem,1.6vw,1.375rem); font-weight:550; color:var(--profundo); line-height:1.55; max-width:68ch; }
+  .finalidade h2 { margin:0; align-self:start; }
+  h2:not(.rotulo) { margin-bottom:var(--s5); }
+  .editorial { display:grid; gap:var(--s6); }
+  article img, .par img { width:100%; border-radius:var(--s3); }
+  article img { object-fit:cover; }
+  article { border-top:1px solid #3e746c44; padding-top:var(--s5); display:grid; grid-template-columns:32% 1fr; gap:var(--s4); }
+  article h3 { margin:0 0 var(--s2); font-size:clamp(1.25rem,2vw,1.65rem); }
+  article img { aspect-ratio:1; }
+  article:nth-child(4) img { object-position:65%; }
+  article p { font-size:.95rem; }
+  .par p + p, address { margin-top:var(--s4); }
+  address { border-left:3px solid var(--principal); padding-left:var(--s4); font-style:normal; font-weight:600; }
+  @media(max-width:51.99rem) {
+    .historia h2 { font-size:min(9.4vw, 2.5rem); }
+    .historia h2 span { display:block; }
+  }
+  @media(max-width:59.99rem) { .time { border-top:8px solid var(--escudo); } }
+  @media(min-width:52rem) {
+    .par, .editorial { grid-template-columns:1fr 1fr; }
+    .par { align-items:center; gap:6vw; font-size:1.125rem; }
+  }
+  @media(min-width:60rem) {
+    .intro { width:45%; padding-block:min(4.5vw,5rem); }
+    h1 { font-size:min(7.5vw,7.5rem); }
+    .abertura { width:90%; }
+    .time { position:absolute; inset:0 0 0 45%; background:var(--escudo); clip-path:polygon(10% 0,100% 0,100% 100%,0 100%); }
+    .time img { height:100%; object-position:22% 50%; clip-path:polygon(11.5% 0,100% 0,100% 100%,1.5% 100%); }
+  }
+  @media(min-width:60rem) and (max-width:78rem) {
+    .intro { padding-block:3.25vw; }
+    .abertura { font-size:1rem; margin-block:var(--s4) var(--s5); }
+    .time { left:43%; }
+    .time img { object-position:37% 50%; }
+  }
+</style>

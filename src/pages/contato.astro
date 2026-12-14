@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import { assuntos, contatos, mapa } from '../data/contatos';
+
+const numero = (import.meta.env.PUBLIC_WHATSAPP ?? '').trim().replace(/^\+/, '').replace(/[() .-]/g, '');
+const whatsapp = /^[1-9]\d{9,14}$/.test(numero) ? numero : '';
+---
+<Base titulo="Contato">
+  <div class="container">
+    <h1>Contato</h1>
+    <div class="colunas">
+      <form id="formulario" data-whatsapp={whatsapp} novalidate aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Fale com a associação</h2>
+        {whatsapp ? <p>Todos os campos são obrigatórios.</p> :
+          <p class="indisponivel">O envio por WhatsApp está indisponível. <a href="#emails">Fale conosco por e-mail</a>.</p>}
+        <div class="campos">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" autocomplete="name" maxlength="100" required aria-describedby="erro-nome" />
+            <p id="erro-nome" class="erro"></p>
+          </div>
+          <div>
+            <label for="telefone">Telefone com DDD</label>
+            <input id="telefone" type="tel" autocomplete="tel" maxlength="22" required aria-describedby="erro-telefone" />
+            <p id="erro-telefone" class="erro"></p>
+          </div>
+        </div>
+        <label for="assunto">Assunto</label>
+        <select id="assunto" required aria-describedby="erro-assunto">
+          <option value="">Selecione o assunto</option>
+          {Object.entries(assuntos).map(([valor, texto]) => <option value={valor}>{texto}</option>)}
+        </select>
+        <p id="erro-assunto" class="erro"></p>
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" required maxlength="1000" rows="4" aria-describedby="erro-mensagem"></textarea>
+        <p id="erro-mensagem" class="erro"></p>
+        <p class="aviso"><strong>Privacidade.</strong> O site não armazena os dados do formulário. Ao abrir o WhatsApp, os dados são compartilhados com o serviço para preparar a mensagem. Você pode revisá-la antes de enviar. Evite incluir informações sensíveis.</p>
+        <a class="politica" href="/privacidade/">Política de Privacidade</a>
+        <button class="botao" type="submit" disabled>Abrir WhatsApp ↗</button>
+        <noscript>Para usar o formulário, ative o JavaScript ou entre em contato por e-mail.</noscript>
+      </form>
+      <aside>
+        <section id="emails">
+          <h2>E-mails</h2>
+          {contatos.emails.map(email => <a href={'mailto:' + email}>{email}</a>)}
+        </section>
+        <section>
+          <h2>Centro Social e Esportivo</h2>
+          <address>{contatos.enderecos.centroSocialEsportivo.replace(', CEP ', '\nCEP ')}</address>
+          <a href={mapa.rota}>Como chegar ↗</a>
+          <button id="mapa" type="button" class="botao secundario" data-url={mapa.incorporado} aria-controls="local" aria-expanded="false">Carregar mapa do Google</button>
+          <div id="local"></div>
+        </section>
+        <section>
+          <h2>Sede administrativa</h2>
+          <address>{contatos.enderecos.sedeAdministrativa.replace(', CEP ', '\nCEP ')}</address>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#formulario')!;
+  const nome = form.querySelector<HTMLInputElement>('#nome')!;
+  const telefone = form.querySelector<HTMLInputElement>('#telefone')!;
+  const assunto = form.querySelector<HTMLSelectElement>('#assunto')!;
+  const mensagem = form.querySelector<HTMLTextAreaElement>('#mensagem')!;
+  const enviar = form.querySelector('button')!;
+  const campos = [nome, telefone, assunto, mensagem];
+  const numero = form.dataset.whatsapp;
+  const pedido = new URLSearchParams(location.search).get('assunto');
+  if (pedido === 'parceria' || pedido === 'voluntariado') assunto.value = pedido;
+
+  function atualizarEmails() {
+    document.querySelectorAll<HTMLAnchorElement>('#emails a').forEach(link => {
+      const titulo = assunto.value ? '?subject=' + encodeURIComponent(assunto.selectedOptions[0].text) : '';
+      link.href = 'mailto:' + link.textContent.trim() + titulo;
+    });
+  }
+  atualizarEmails();
+  assunto.addEventListener('change', atualizarEmails);
+
+  function validar(campo: typeof campos[number]) {
+    const valor = campo.value.trim();
+    let erro = '';
+    if (campo === nome && !/\p{L}/u.test(valor)) erro = 'Informe seu nome.';
+    if (campo === telefone && !/^(?:\+?55)?[1-9]\d\d{8,9}$/.test(valor.replace(/[\s().-]/g, '')))
+      erro = 'Informe o DDD e o telefone com 10 ou 11 dígitos.';
+    if (campo === assunto && !valor) erro = 'Escolha um assunto.';
+    if (campo === mensagem && !valor) erro = 'Escreva uma mensagem.';
+    campo.setAttribute('aria-invalid', String(Boolean(erro)));
+    document.getElementById('erro-' + campo.id)!.textContent = erro ? 'ⓘ ' + erro : '';
+    return !erro;
+  }
+  campos.forEach(campo => {
+    campo.addEventListener('blur', () => validar(campo));
+    campo.addEventListener('input', () => {
+      if (campo.getAttribute('aria-invalid') === 'true') validar(campo);
+    });
+  });
+  form.addEventListener('submit', evento => {
+    evento.preventDefault();
+    if (!numero) return;
+    const invalidos = campos.filter(campo => !validar(campo));
+    if (invalidos.length) return invalidos[0].focus();
+    const texto = [
+      'Nome: ' + nome.value.trim(),
+      'Telefone: ' + telefone.value.trim(),
+      'Assunto: ' + assunto.selectedOptions[0].text,
+      'Mensagem: ' + mensagem.value.trim(),
+    ].join('\n');
+    window.open('https://wa.me/' + numero + '?text=' + encodeURIComponent(texto), '_blank', 'noopener,noreferrer');
+  });
+  enviar.disabled = !numero;
+
+  const mapa = document.querySelector<HTMLButtonElement>('#mapa')!;
+  const local = document.getElementById('local')!;
+  mapa.addEventListener('click', () => {
+    const abrir = !local.childElementCount;
+    if (abrir) {
+      const iframe = document.createElement('iframe');
+      iframe.title = 'Localização do Centro Social e Esportivo em Brumadinho';
+      iframe.src = mapa.dataset.url!;
+      iframe.referrerPolicy = 'no-referrer';
+      iframe.width = '100%';
+      iframe.height = '320';
+      local.append(iframe);
+    } else local.replaceChildren();
+    mapa.setAttribute('aria-expanded', String(abrir));
+    mapa.textContent = abrir ? 'Fechar mapa' : 'Carregar mapa do Google';
+  });
+</script>
+<style>
+  .container { padding-block:clamp(2.5rem,5vw,5rem); }
+  h1 { margin-bottom:var(--s7); }
+  h2 { font-size:var(--subtitulo); margin-bottom:var(--s3); }
+  .colunas, .campos { display:grid; }
+  .colunas { gap:var(--s7); }
+  .colunas > *, .campos > * { min-width:0; }
+  label { display:block; margin:var(--s4) 0 var(--s1); font-weight:650; }
+  input, select, textarea {
+    font:inherit; color:var(--texto); background:white; padding:var(--s3); width:100%;
+    border:1px solid var(--escudo); border-radius:var(--s2); display:block; resize:vertical;
+  }
+  [aria-invalid=true] { border:2px solid var(--profundo); }
+  .erro, .aviso, .indisponivel { font-size:var(--pequeno); }
+  .erro { font-weight:650; color:var(--profundo); }
+  .aviso { margin-block:var(--s4); }
+  .politica { display:block; width:fit-content; margin-bottom:var(--s4); }
+  .indisponivel { padding:var(--s3); background:var(--claro); border-left:3px solid var(--principal); }
+  button:disabled { background:var(--claro); border-color:var(--escudo); color:var(--profundo); cursor:not-allowed; }
+  aside { background:var(--claro); padding:clamp(1rem,3vw,3rem); align-self:start; border-radius:var(--s3); }
+  aside a { display:block; width:fit-content; max-width:100%; overflow-wrap:anywhere; margin-top:var(--s2); }
+  address { font-style:normal; white-space:pre-line; }
+  section + section { margin-top:var(--s5); border-top:1px solid var(--escudo); padding-top:var(--s5); }
+  #mapa { margin-top:var(--s4); }
+  #local :global(iframe) { border:0; margin-top:var(--s4); }
+  @media(min-width:40rem) { .campos { grid-template-columns:1fr 1fr; gap:var(--s4); } }
+  @media(min-width:60rem) { .colunas { grid-template-columns:1.35fr 1fr; gap:6vw; } }
+</style>

@@ -1,0 +1,22 @@
+---
+import { chamada, convite } from '../data/doacao';
+import { contatos } from '../data/contatos';
+import Pix from './Pix.astro';
+---
+<section id="apoie" class="container">
+  <div>
+    <p class="rotulo">Participe</p>
+    <h2>Apoie ou venha visitar</h2>
+    <p class="convite"><strong>{chamada}</strong><br />{convite}</p>
+    <a href={'mailto:' + contatos.emails[0]}>Agendar uma visita por e-mail ↗</a>
+  </div>
+  <Pix />
+</section>
+<style>
+  section { display:grid; gap:var(--s6); padding-block:clamp(3rem,7vw,7rem); align-items:center; }
+  h2 { margin:var(--s3) 0 var(--s5); }
+  a { display:inline-block; margin-top:var(--s4); }
+  @media(min-width:65rem) { section { grid-template-columns:1fr 1fr; gap:var(--s8); } }
+  .convite { font-size:1.125rem; }
+  @media(min-width:60rem) { .convite { font-size:1.25rem; } }
+</style>

@@ -1,0 +1,524 @@
+{
+  "cartaz-doacao-pix": {
+    "pasta": "destaques",
+    "arquivo": "cartaz-doacao-pix.jpg",
+    "largura": 1143,
+    "altura": 1600,
+    "larguras": [
+      320,
+      640,
+      960,
+      1143
+    ]
+  },
+  "dupla-em-campo": {
+    "pasta": "destaques",
+    "arquivo": "dupla-em-campo.jpg",
+    "largura": 1564,
+    "altura": 2346,
+    "larguras": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "lulu-sorriso": {
+    "pasta": "destaques",
+    "arquivo": "lulu-sorriso.jpg",
+    "largura": 451,
+    "altura": 547,
+    "larguras": [
+      320,
+      451
+    ]
+  },
+  "voluntarios-fundadores": {
+    "pasta": "destaques",
+    "arquivo": "voluntarios-fundadores.jpg",
+    "largura": 1280,
+    "altura": 1066,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "acoes-comunitarias-doacoes": {
+    "pasta": "fotos",
+    "arquivo": "acoes-comunitarias-doacoes.jpg",
+    "largura": 780,
+    "altura": 443,
+    "larguras": [
+      320,
+      640,
+      780
+    ]
+  },
+  "aniversariantes-do-mes": {
+    "pasta": "fotos",
+    "arquivo": "aniversariantes-do-mes.jpg",
+    "largura": 1294,
+    "altura": 895,
+    "larguras": [
+      320,
+      640,
+      960,
+      1294
+    ]
+  },
+  "arraia": {
+    "pasta": "fotos",
+    "arquivo": "arraia.jpg",
+    "largura": 1456,
+    "altura": 1080,
+    "larguras": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "atividades-socioeducativas": {
+    "pasta": "fotos",
+    "arquivo": "atividades-socioeducativas.jpg",
+    "largura": 1280,
+    "altura": 1081,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "capoeira": {
+    "pasta": "fotos",
+    "arquivo": "capoeira.jpg",
+    "largura": 1160,
+    "altura": 651,
+    "larguras": [
+      320,
+      640,
+      960,
+      1160
+    ]
+  },
+  "centro-social-vista-aerea": {
+    "pasta": "fotos",
+    "arquivo": "centro-social-vista-aerea.jpg",
+    "largura": 1037,
+    "altura": 663,
+    "larguras": [
+      320,
+      640,
+      960,
+      1037
+    ]
+  },
+  "colheita": {
+    "pasta": "fotos",
+    "arquivo": "colheita.jpg",
+    "largura": 1280,
+    "altura": 960,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "danca-funcional": {
+    "pasta": "fotos",
+    "arquivo": "danca-funcional.jpg",
+    "largura": 1595,
+    "altura": 971,
+    "larguras": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "educacao-ambiental": {
+    "pasta": "fotos",
+    "arquivo": "educacao-ambiental.jpg",
+    "largura": 900,
+    "altura": 888,
+    "larguras": [
+      320,
+      640,
+      900
+    ]
+  },
+  "escuta-ativa": {
+    "pasta": "fotos",
+    "arquivo": "escuta-ativa.jpg",
+    "largura": 1280,
+    "altura": 720,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "eventos-culturais": {
+    "pasta": "fotos",
+    "arquivo": "eventos-culturais.jpg",
+    "largura": 1075,
+    "altura": 579,
+    "larguras": [
+      320,
+      640,
+      960,
+      1075
+    ]
+  },
+  "exercicio-fisico": {
+    "pasta": "fotos",
+    "arquivo": "exercicio-fisico.jpg",
+    "largura": 1200,
+    "altura": 956,
+    "larguras": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "festa-da-familia": {
+    "pasta": "fotos",
+    "arquivo": "festa-da-familia.jpg",
+    "largura": 1600,
+    "altura": 994,
+    "larguras": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "festival-de-pipas": {
+    "pasta": "fotos",
+    "arquivo": "festival-de-pipas.jpg",
+    "largura": 751,
+    "altura": 682,
+    "larguras": [
+      320,
+      640,
+      751
+    ]
+  },
+  "futebol-canto-do-rio": {
+    "pasta": "fotos",
+    "arquivo": "futebol-canto-do-rio.jpg",
+    "largura": 1159,
+    "altura": 655,
+    "larguras": [
+      320,
+      640,
+      960,
+      1159
+    ]
+  },
+  "futebol-equipe": {
+    "pasta": "fotos",
+    "arquivo": "futebol-equipe.jpg",
+    "largura": 1613,
+    "altura": 1095,
+    "larguras": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "futebol-jogo": {
+    "pasta": "fotos",
+    "arquivo": "futebol-jogo.jpg",
+    "largura": 701,
+    "altura": 385,
+    "larguras": [
+      320,
+      640,
+      701
+    ]
+  },
+  "grupo-comunidade": {
+    "pasta": "fotos",
+    "arquivo": "grupo-comunidade.jpg",
+    "largura": 1190,
+    "altura": 673,
+    "larguras": [
+      320,
+      640,
+      960,
+      1190
+    ]
+  },
+  "homenagem-mulheres": {
+    "pasta": "fotos",
+    "arquivo": "homenagem-mulheres.jpg",
+    "largura": 1007,
+    "altura": 609,
+    "larguras": [
+      320,
+      640,
+      960,
+      1007
+    ]
+  },
+  "horta-agroecologica": {
+    "pasta": "fotos",
+    "arquivo": "horta-agroecologica.jpg",
+    "largura": 1392,
+    "altura": 928,
+    "larguras": [
+      320,
+      640,
+      960,
+      1392
+    ]
+  },
+  "horta-com-escola": {
+    "pasta": "fotos",
+    "arquivo": "horta-com-escola.jpg",
+    "largura": 817,
+    "altura": 680,
+    "larguras": [
+      320,
+      640,
+      817
+    ]
+  },
+  "inclusao-social": {
+    "pasta": "fotos",
+    "arquivo": "inclusao-social.jpg",
+    "largura": 1280,
+    "altura": 1100,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "jiu-jitsu": {
+    "pasta": "fotos",
+    "arquivo": "jiu-jitsu.jpg",
+    "largura": 1179,
+    "altura": 1033,
+    "larguras": [
+      320,
+      640,
+      960,
+      1179
+    ]
+  },
+  "lancamento-mudando-vidas": {
+    "pasta": "fotos",
+    "arquivo": "lancamento-mudando-vidas.jpg",
+    "largura": 1280,
+    "altura": 720,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "multiesportes-quadra": {
+    "pasta": "fotos",
+    "arquivo": "multiesportes-quadra.jpg",
+    "largura": 1376,
+    "altura": 855,
+    "larguras": [
+      320,
+      640,
+      960,
+      1376
+    ]
+  },
+  "obras-1": {
+    "pasta": "fotos",
+    "arquivo": "obras-1.jpg",
+    "largura": 1280,
+    "altura": 720,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "obras-2": {
+    "pasta": "fotos",
+    "arquivo": "obras-2.jpg",
+    "largura": 1280,
+    "altura": 720,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "parceria-saude": {
+    "pasta": "fotos",
+    "arquivo": "parceria-saude.jpg",
+    "largura": 1280,
+    "altura": 960,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "proerd-palestra": {
+    "pasta": "fotos",
+    "arquivo": "proerd-palestra.jpg",
+    "largura": 626,
+    "altura": 697,
+    "larguras": [
+      320,
+      626
+    ]
+  },
+  "proerd-turma": {
+    "pasta": "fotos",
+    "arquivo": "proerd-turma.jpg",
+    "largura": 615,
+    "altura": 533,
+    "larguras": [
+      320,
+      615
+    ]
+  },
+  "psicologia-assistencia-social": {
+    "pasta": "fotos",
+    "arquivo": "psicologia-assistencia-social.jpg",
+    "largura": 577,
+    "altura": 848,
+    "larguras": [
+      320,
+      577
+    ]
+  },
+  "reuniao-comunitaria": {
+    "pasta": "fotos",
+    "arquivo": "reuniao-comunitaria.jpg",
+    "largura": 960,
+    "altura": 1280,
+    "larguras": [
+      320,
+      640,
+      960
+    ]
+  },
+  "roda-de-conversa": {
+    "pasta": "fotos",
+    "arquivo": "roda-de-conversa.jpg",
+    "largura": 802,
+    "altura": 692,
+    "larguras": [
+      320,
+      640,
+      802
+    ]
+  },
+  "saude-afericao-pressao": {
+    "pasta": "fotos",
+    "arquivo": "saude-afericao-pressao.jpg",
+    "largura": 702,
+    "altura": 779,
+    "larguras": [
+      320,
+      640,
+      702
+    ]
+  },
+  "saude-massoterapia": {
+    "pasta": "fotos",
+    "arquivo": "saude-massoterapia.jpg",
+    "largura": 810,
+    "altura": 634,
+    "larguras": [
+      320,
+      640,
+      810
+    ]
+  },
+  "sede-reuniao": {
+    "pasta": "fotos",
+    "arquivo": "sede-reuniao.jpg",
+    "largura": 1280,
+    "altura": 960,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "todos-contra-drogas-1": {
+    "pasta": "fotos",
+    "arquivo": "todos-contra-drogas-1.jpg",
+    "largura": 653,
+    "altura": 1125,
+    "larguras": [
+      320,
+      640,
+      653
+    ]
+  },
+  "todos-contra-drogas-2": {
+    "pasta": "fotos",
+    "arquivo": "todos-contra-drogas-2.jpg",
+    "largura": 1280,
+    "altura": 672,
+    "larguras": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "trabalho-em-equipe": {
+    "pasta": "fotos",
+    "arquivo": "trabalho-em-equipe.jpg",
+    "largura": 1600,
+    "altura": 1009,
+    "larguras": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "escudo": {
+    "pasta": "logos",
+    "arquivo": "escudo.png",
+    "largura": 1843,
+    "altura": 1843,
+    "larguras": [
+      96,
+      192,
+      384,
+      768
+    ]
+  },
+  "mudando-vidas": {
+    "pasta": "logos",
+    "arquivo": "mudando-vidas.png",
+    "largura": 2000,
+    "altura": 2000,
+    "larguras": [
+      96,
+      192,
+      384,
+      768
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import escudo from '../assets/logos/escudo.png';
+import { contatos } from '../data/contatos';
+import { instituicao } from '../data/instituicao';
+---
+<footer>
+  <div class="container">
+    <Image src={escudo} width={128} alt="" />
+    <div class="colunas">
+      {Object.entries(contatos.enderecos).map(([chave, endereco]) => (
+        <section>
+          <h2>{chave === 'sedeAdministrativa' ? 'Sede administrativa' : 'Centro Social e Esportivo'}</h2>
+          <address>{endereco.split(', CEP ')[0]}<br />CEP {endereco.split(', CEP ')[1]}</address>
+        </section>
+      ))}
+      <section>
+        <h2>Contato</h2>
+        <address class="canais">
+          {contatos.emails.map(email => <a href={'mailto:' + email}>{email}</a>)}
+          <a class="instagram" href={contatos.instagram}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".5"/>
+            </svg>
+            Instagram
+          </a>
+        </address>
+      </section>
+    </div>
+    <div class="registro">
+      <p>{instituicao.nome}</p>
+      <p>CNPJ {instituicao.cnpj}</p>
+      <a href="/privacidade/">Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+<style>
+  img { display:none; }
+  @media(max-width:59.99rem) {
+    footer { text-align:center; }
+    img { display:block; margin:auto; width:6rem; padding-top:2rem; }
+    footer .colunas { padding-top:1rem; }
+    address { margin:auto; }
+    footer .canais { justify-items:center; }
+    footer .registro { flex-direction:column; align-items:center; }
+  }
+  footer { background: var(--profundo); color: var(--claro); }
+  .colunas { display: grid; gap: var(--s6); padding-block: clamp(2.5rem, 5vw, 5rem); }
+  h2 { color: white; font-size: 1.5rem; margin-bottom: var(--s4); }
+  address { font-style: normal; max-width: 32ch; }
+  .canais { display: grid; justify-items: start; gap: var(--s2); }
+  a { color: white; font-weight: 500; overflow-wrap: anywhere; }
+  a:hover { color: white; }
+  .instagram { display: flex; gap: var(--s2); align-items: center; margin-top: var(--s2); }
+  .registro {
+    border-top: 1px solid var(--escudo); padding-block: var(--s5); font-size: var(--pequeno);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s2);
+  }
+  @media (min-width: 60rem) {
+    .colunas { grid-template-columns: 1fr 1fr 1.2fr; }
+  }
+</style>
